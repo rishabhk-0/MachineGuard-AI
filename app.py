@@ -497,11 +497,7 @@ with generic_tab:
         type=["csv"]
     )
 
-    if data_option == "Try Sample Data" and "raw_df" in locals():
-    elif uploaded_csv is not None:
-        uploaded_csv.seek(0)
-        raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
-        raw_df.columns = raw_df.columns.str.strip()
+    if raw_df is not None:
         try:
             uploaded_csv.seek(0)
             raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
