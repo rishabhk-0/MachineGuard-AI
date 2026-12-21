@@ -473,8 +473,35 @@ with generic_tab:
         type=["csv"],
         key="generic_sensor_csv"
     )
+    st.subheader("Choose Monitoring Data")
 
-    if uploaded_csv is not None:
+    data_option = st.radio(
+        "How would you like to start?",
+        ["Try Sample Data", "Upload Your Own CSV"],
+        horizontal=True
+    )
+    uploaded_csv = None
+
+    if data_option == "Try Sample Data":
+        sample_path = "sample_data/machineguardai_demo_sensor_readings.csv"
+
+        if os.path.exists(sample_path):
+            raw_df = pd.read_csv(sample_path)
+            st.success("Sample sensor data loaded successfully!")
+        else:
+            st.error("Sample data file not found.")
+
+    else:
+        uploaded_csv = st.file_uploader(
+        "Upload your sensor CSV file",
+        type=["csv"]
+    )
+
+    if data_option == "Try Sample Data" and "raw_df" in locals():
+    elif uploaded_csv is not None:
+        uploaded_csv.seek(0)
+        raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
+        raw_df.columns = raw_df.columns.str.strip()
         try:
             uploaded_csv.seek(0)
             raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
