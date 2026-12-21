@@ -453,6 +453,7 @@ with metro_tab:
 # --------------------------------------------------
 # TAB 3: GENERAL CSV SENSOR MONITORING
 # --------------------------------------------------
+
 with generic_tab:
     st.header("Plug-and-Play Sensor Monitoring")
 
@@ -468,11 +469,6 @@ with generic_tab:
         "contains anomalies, detection may be less reliable."
     )
 
-    uploaded_csv = st.file_uploader(
-        "Upload sensor data (CSV)",
-        type=["csv"],
-        key="generic_sensor_csv"
-    )
     st.subheader("Choose Monitoring Data")
 
     data_option = st.radio(
@@ -480,34 +476,47 @@ with generic_tab:
         ["Try Sample Data", "Upload Your Own CSV"],
         horizontal=True
     )
-    uploaded_csv = None
+
+    raw_df = None
 
     if data_option == "Try Sample Data":
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
         sample_path = os.path.join(BASE_DIR, "anomaly-free.csv")
 
         if os.path.exists(sample_path):
-            raw_df = pd.read_csv(sample_path)
+            raw_df = pd.read_csv(
+                sample_path,
+                sep=None,
+                engine="python"
+            )
             st.success("Sample sensor data loaded successfully!")
         else:
             st.error("Sample data file not found.")
 
     else:
         uploaded_csv = st.file_uploader(
-        "Upload your sensor CSV file",
-        type=["csv"]
-    )
-    raw_df = None
+            "Upload your sensor CSV file",
+            type=["csv"],
+            key="generic_sensor_csv"
+        )
+
+        if uploaded_csv is not None:
+            uploaded_csv.seek(0)
+            raw_df = pd.read_csv(
+                uploaded_csv,
+                sep=None,
+                engine="python"
+            )
+
     if raw_df is not None:
         try:
-            uploaded_csv.seek(0)
-            raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
             raw_df.columns = raw_df.columns.str.strip()
-            
+
             if raw_df.empty:
                 st.error("The uploaded CSV contains no rows.")
+
             else:
-                st.write("Uploaded data preview")
+                st.write("Sensor Data Preview")
                 st.dataframe(
                     raw_df.head(10),
                     use_container_width=True
@@ -516,6 +525,11 @@ with generic_tab:
                 numeric_df = pd.DataFrame(index=raw_df.index)
 
                 for col in raw_df.columns:
+                    if col.strip().lower() in [
+                        "datetime", "timestamp", "date"
+                    ]:
+                        continue
+
                     converted = pd.to_numeric(
                         raw_df[col], errors="coerce"
                     )
@@ -568,6 +582,7 @@ with generic_tab:
 
                         z_threshold = 3.0
                         contamination = 0.05
+
                         iso = IsolationForest(
                             n_estimators=200,
                             contamination=contamination,
@@ -601,6 +616,7 @@ with generic_tab:
                             if len(usable) < 50
                             else "MONITORING"
                         )
+
                         st.subheader(f"System status: {status}")
 
                         col1, col2, col3 = st.columns(3)
@@ -678,7 +694,8 @@ with generic_tab:
                         )
 
         except Exception as e:
-            st.error(f"Could not process the uploaded CSV: {e}")
+            st.error(f"Could not process the CSV: {e}")
+
 
 
 st.divider()
