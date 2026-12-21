@@ -483,7 +483,7 @@ with generic_tab:
     uploaded_csv = None
 
     if data_option == "Try Sample Data":
-        sample_path = "sample_data/machineguardai_demo_sensor_readings.csv"
+        sample_path = "sample_data/anomaly-free.csv"
 
         if os.path.exists(sample_path):
             raw_df = pd.read_csv(sample_path)
