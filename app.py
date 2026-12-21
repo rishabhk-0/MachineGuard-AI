@@ -48,10 +48,10 @@ except Exception as e:
     st.stop()
 
 
-ai4i_tab, metro_tab, generic_tab = st.tabs([
+generic_tab, ai4i_tab, metro_tab = st.tabs([
+    "🧪 Plug-and-Play CSV Monitoring",
     "🔧 AI4I — Failure Prediction",
-    "📊 MetroPT-3 — Anomaly Detection",
-    "🧪 Plug-and-Play CSV Monitoring"
+    "📊 MetroPT-3 — Anomaly Detection"
 ])
 
 
@@ -483,7 +483,8 @@ with generic_tab:
     uploaded_csv = None
 
     if data_option == "Try Sample Data":
-        sample_path = "sample_data/anomaly-free.csv"
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        sample_path = os.path.join(BASE_DIR, "anomaly-free.csv")
 
         if os.path.exists(sample_path):
             raw_df = pd.read_csv(sample_path)
