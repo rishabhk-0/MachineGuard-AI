@@ -476,8 +476,10 @@ with generic_tab:
 
     if uploaded_csv is not None:
         try:
-            raw_df = pd.read_csv(uploaded_csv)
-
+            uploaded_csv.seek(0)
+            raw_df = pd.read_csv(uploaded_csv, sep=None, engine="python")
+            raw_df.columns = raw_df.columns.str.strip()
+            
             if raw_df.empty:
                 st.error("The uploaded CSV contains no rows.")
             else:
