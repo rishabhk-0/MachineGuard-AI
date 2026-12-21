@@ -496,7 +496,7 @@ with generic_tab:
         "Upload your sensor CSV file",
         type=["csv"]
     )
-
+    raw_df = None
     if raw_df is not None:
         try:
             uploaded_csv.seek(0)
