@@ -57,7 +57,7 @@ The MetroPT-3 section uses a trained anomaly-detection pipeline to identify sens
    streamlit run app.py
    ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
+
 
 ## Project files
 
