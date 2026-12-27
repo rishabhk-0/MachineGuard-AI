@@ -83,4 +83,4 @@ This is a learning and portfolio project, not a certified industrial safety syst
 
 ## Current status
 
-The Streamlit application and trained models are included in this repository. Update this section once the app has been successfully deployed online.
+The Streamlit application and trained models are included in this repository.
